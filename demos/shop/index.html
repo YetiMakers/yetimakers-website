@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearth &amp; Thread — Handmade gifts and homeware</title>
+  <meta name="description" content="Hearth & Thread is an independent gift and homeware shop. Handmade candles, ceramics, textiles and local crafts. Visit us or order by message.">
+  <meta name="theme-color" content="#c0563b">
+  <style>
+    :root { --clay:#c0563b; --clay-dark:#9a3f29; --sand:#fbf6ef; --tan:#f0dcc8; --ink:#3a2a22; --muted:#7a675b; --line:#eadccd; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--sand); color:var(--ink); line-height:1.6; font-size:17px; }
+    a { color:var(--clay); }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+    .demo-bar { background:#111; color:#ddd; font-size:14px; text-align:center; padding:8px 12px; }
+    .demo-bar a { color:#ffb59f; }
+    .promo { background:var(--clay); color:#fff; text-align:center; font-size:15px; padding:8px; }
+    header { position:sticky; top:0; z-index:5; background:var(--sand); border-bottom:1px solid var(--line); }
+    header .wrap { display:flex; justify-content:space-between; align-items:center; height:66px; }
+    .brand { font-family:Georgia, serif; font-size:1.5rem; color:var(--ink); text-decoration:none; }
+    .brand span { color:var(--clay); }
+    nav a { margin-left:22px; color:var(--ink); text-decoration:none; font-weight:500; }
+    .bag { position:relative; }
+    .bag b { position:absolute; top:-8px; right:-14px; background:var(--clay); color:#fff; font-size:12px; border-radius:999px; padding:0 6px; }
+    .hero { padding:60px 0; }
+    .hero .wrap { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+    .hero h1 { font-family:Georgia, serif; font-weight:400; font-size:clamp(2.2rem,5.5vw,3.6rem); line-height:1.1; margin:0 0 16px; }
+    .hero p { color:var(--muted); font-size:1.15rem; margin:0 0 26px; }
+    .btn { display:inline-block; background:var(--ink); color:#fff; padding:13px 24px; border-radius:6px; text-decoration:none; font-weight:600; border:0; cursor:pointer; font-size:16px; }
+    .btn.clay { background:var(--clay); }
+    .btn.line { background:transparent; color:var(--ink); border:1.5px solid var(--ink); margin-left:8px; }
+    .collage { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .collage div { border-radius:14px; aspect-ratio:1; }
+    section { padding:64px 0; }
+    h2 { font-family:Georgia, serif; font-weight:400; font-size:clamp(1.7rem,3.5vw,2.4rem); margin:0 0 6px; }
+    .sub { color:var(--muted); margin:0 0 30px; }
+    .cats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .cat { border-radius:14px; padding:22px; text-decoration:none; color:var(--ink); min-height:150px; display:flex; flex-direction:column; justify-content:flex-end; }
+    .cat b { font-size:1.15rem; }
+    .cat span { font-size:14px; color:var(--muted); }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px; }
+    .filters button { border:1px solid var(--line); background:#fff; padding:7px 15px; border-radius:999px; cursor:pointer; font:inherit; font-size:15px; color:var(--ink); }
+    .filters button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .products { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .product { background:#fff; border-radius:14px; overflow:hidden; border:1px solid var(--line); display:flex; flex-direction:column; }
+    .product .img { aspect-ratio:1; display:grid; place-items:center; position:relative; }
+    .product .img svg { width:55%; height:55%; }
+    .badge { position:absolute; top:10px; left:10px; background:#fff; font-size:12px; font-weight:700; padding:3px 8px; border-radius:6px; }
+    .product .info { padding:14px 16px 16px; flex:1; display:flex; flex-direction:column; }
+    .product h3 { font-size:1rem; margin:0; font-weight:600; }
+    .product .maker { font-size:13.5px; color:var(--muted); }
+    .product .row { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:10px; }
+    .product .price { font-weight:700; }
+    .add { background:var(--sand); border:1px solid var(--line); border-radius:6px; padding:6px 12px; cursor:pointer; font:inherit; font-size:14px; color:var(--ink); }
+    .add.done { background:var(--clay); color:#fff; border-color:var(--clay); }
+    .why { background:#fff; }
+    .why .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+    .why h3 { font-size:1.1rem; margin:0 0 6px; }
+    .why p { margin:0; color:var(--muted); }
+    .visit { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+    .map { border-radius:14px; aspect-ratio:4/3; background:
+      linear-gradient(90deg, transparent 47%, #fff 47% 53%, transparent 53%),
+      linear-gradient(0deg, transparent 58%, #fff 58% 63%, transparent 63%),
+      linear-gradient(90deg, transparent 18%, #fff 18% 21%, transparent 21%),
+      #e6dccf; position:relative; }
+    .map::after { content:"📍"; position:absolute; left:52%; top:40%; font-size:38px; transform:translate(-50%,-100%); }
+    table { width:100%; border-collapse:collapse; font-size:15.5px; margin:10px 0 18px; }
+    td { padding:7px 0; border-bottom:1px solid var(--line); }
+    td:last-child { text-align:right; }
+    .news { background:var(--ink); color:#efe3d6; text-align:center; }
+    .news h2 { color:#fff; }
+    .news form { display:flex; gap:10px; max-width:460px; margin:20px auto 0; }
+    .news input { flex:1; padding:12px 14px; border-radius:6px; border:0; font:inherit; }
+    .news .msg { margin:12px 0 0; min-height:1.4em; color:#ffcdb9; }
+    footer { background:#2a1e18; color:#bfae9f; font-size:14px; padding:30px 0; }
+    footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    footer a { color:#fff; }
+    .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(120px); background:var(--ink); color:#fff; padding:12px 18px; border-radius:10px; transition:transform .25s; z-index:20; font-size:15px; max-width:92vw; }
+    .toast.show { transform:translateX(-50%) translateY(0); }
+    @media (max-width:900px) {
+      .products, .cats { grid-template-columns:repeat(2,1fr); }
+      .hero .wrap, .visit { grid-template-columns:1fr; }
+      .why .grid { grid-template-columns:1fr; gap:18px; }
+      nav a.hide-m { display:none; }
+    }
+    @media (max-width:420px) {
+      .btn.line { margin:10px 0 0; }
+      .news form { flex-direction:column; }
+      .product .row { flex-direction:column; align-items:flex-start; gap:8px; }
+    }
+  </style>
+</head>
+<body>
+<div class="demo-bar">Demo website by <a href="../../">YetiMakers</a>. The shop and products are examples. <a href="../../#contact">Want one like this?</a></div>
+<div class="promo">🎁 Free gift wrapping on everything this December</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">Hearth <span>&amp;</span> Thread</a>
+    <nav><a class="hide-m" href="#shop">Shop</a><a class="hide-m" href="#visit">Visit us</a><a class="bag" href="#order" aria-label="Your list">🛍️<b id="count">0</b></a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Thoughtful gifts, made by hand.</h1>
+      <p>Candles, ceramics, textiles and small treasures from local makers. Pop into our shop on Mill Lane, or message us and we'll put your order aside.</p>
+      <a class="btn clay" href="#shop">Browse new arrivals</a><a class="btn line" href="#visit">Find the shop</a>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div style="background:linear-gradient(160deg,#f0dcc8,#e2b896)"></div>
+      <div style="background:linear-gradient(160deg,#c0563b,#8e3b26)"></div>
+      <div style="background:linear-gradient(160deg,#8aa38b,#5f7d61)"></div>
+      <div style="background:linear-gradient(160deg,#f7e9d8,#e6c7a8)"></div>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <h2>Shop by category</h2>
+    <p class="sub">Something for every home, and every budget.</p>
+    <div class="cats">
+      <a class="cat" href="#shop" data-f="home" style="background:#f0dcc8"><b>Home &amp; candles</b><span>From Rs. 450</span></a>
+      <a class="cat" href="#shop" data-f="kitchen" style="background:#e3ead9"><b>Kitchen &amp; table</b><span>From Rs. 350</span></a>
+      <a class="cat" href="#shop" data-f="textiles" style="background:#f3e1d9"><b>Textiles</b><span>From Rs. 900</span></a>
+      <a class="cat" href="#shop" data-f="gifts" style="background:#efe6f2"><b>Little gifts</b><span>Under Rs. 800</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <h2>New arrivals</h2>
+    <p class="sub">Small batches. When they're gone, they're gone.</p>
+    <div class="filters" role="group" aria-label="Filter products">
+      <button class="on" data-f="all">All</button>
+      <button data-f="home">Home &amp; candles</button>
+      <button data-f="kitchen">Kitchen &amp; table</button>
+      <button data-f="textiles">Textiles</button>
+      <button data-f="gifts">Little gifts</button>
+    </div>
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap grid">
+    <div><h3>🤝 Made by local makers</h3><p>We work with over 30 independent artisans across the Kathmandu Valley.</p></div>
+    <div><h3>🎁 Gift wrapping, always</h3><p>Every purchase can be wrapped in recycled paper with a handwritten note.</p></div>
+    <div><h3>📦 Order by message</h3><p>Send us your list by WhatsApp or phone and collect it, or we'll deliver within 10 km.</p></div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap visit">
+    <div class="map" role="img" aria-label="Map showing the shop on Mill Lane"></div>
+    <div>
+      <h2>Visit the shop</h2>
+      <p>Mangal Bazaar, Patan — two doors down from the bakery.</p>
+      <table aria-label="Opening hours">
+        <tr><td>Tuesday – Saturday</td><td>10:00 – 18:00</td></tr>
+        <tr><td>Sunday</td><td>11:00 – 16:00</td></tr>
+        <tr><td>Monday</td><td>Closed</td></tr>
+      </table>
+      <p>📞 <a href="tel:+97715550167">01-5550167</a> &nbsp;·&nbsp; ✉️ <a href="mailto:hello@example.com">hello@example.com</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="order" style="background:#fff">
+  <div class="wrap" style="max-width:720px">
+    <h2>Your list</h2>
+    <p class="sub">Add items above, then send the list to us. We'll confirm stock and put them aside for 3 days.</p>
+    <ul id="list" style="padding-left:20px;margin:0 0 20px"><li style="color:var(--muted)">Nothing added yet.</li></ul>
+    <a class="btn clay" id="send" href="#order">Send my list</a>
+  </div>
+</section>
+
+<section class="news">
+  <div class="wrap">
+    <h2>Be first to see new pieces</h2>
+    <p>One short email a month. No spam, ever.</p>
+    <form id="news"><input type="email" placeholder="Your email" required aria-label="Email address"><button class="btn clay" type="submit">Sign up</button></form>
+    <p class="msg" id="news-msg" role="status"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Hearth &amp; Thread · Mangal Bazaar, Patan</span>
+    <span>Website by <a href="../../">YetiMakers</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  var P = [
+    { n:"Fig & cedar soy candle", m:"Wick & Wild", p:950, c:"home", bg:"#f0dcc8", b:"Bestseller", s:'<rect x="30" y="35" width="40" height="50" rx="6" fill="#fff"/><rect x="30" y="35" width="40" height="12" rx="4" fill="#c0563b"/><path d="M50 22c4 5 4 9 0 12-4-3-4-7 0-12z" fill="#f2b33d"/>' },
+    { n:"Speckled stoneware mug", m:"Bhaktapur Pottery", p:650, c:"kitchen", bg:"#e3ead9", s:'<path d="M28 34h40v38a10 10 0 0 1-10 10H38a10 10 0 0 1-10-10z" fill="#fbf6ef" stroke="#5f7d61" stroke-width="3"/><path d="M68 44h6a8 8 0 0 1 0 16h-6" fill="none" stroke="#5f7d61" stroke-width="3"/>' },
+    { n:"Hand-woven throw", m:"Loom House", p:3800, c:"textiles", bg:"#f3e1d9", b:"New", s:'<rect x="22" y="26" width="56" height="50" rx="4" fill="#c0563b"/><path d="M22 38h56M22 50h56M22 62h56" stroke="#f0dcc8" stroke-width="4"/><path d="M26 76v8M34 76v8M42 76v8M50 76v8M58 76v8M66 76v8M74 76v8" stroke="#c0563b" stroke-width="2"/>' },
+    { n:"Pressed-flower card set", m:"Petal Post", p:450, c:"gifts", bg:"#efe6f2", s:'<rect x="26" y="28" width="48" height="56" rx="3" fill="#fff" stroke="#b79cc7" stroke-width="2"/><circle cx="50" cy="52" r="8" fill="#e58fa8"/><circle cx="50" cy="52" r="3" fill="#f2c879"/><path d="M50 60v14" stroke="#6b8f5e" stroke-width="2"/>' },
+    { n:"Olive wood serving board", m:"Grain & Co.", p:1600, c:"kitchen", bg:"#efe3cf", s:'<rect x="24" y="30" width="44" height="44" rx="10" fill="#b8874f"/><path d="M68 50h12" stroke="#b8874f" stroke-width="8" stroke-linecap="round"/><path d="M32 42c8 4 18 4 28 0M32 58c8 4 18 4 28 0" stroke="#946a3b" stroke-width="2" fill="none"/>' },
+    { n:"Linen tea towels (pair)", m:"Loom House", p:900, c:"textiles", bg:"#e7eef0", s:'<rect x="24" y="24" width="30" height="54" rx="3" fill="#fff" stroke="#7d97a3" stroke-width="2"/><rect x="46" y="30" width="30" height="54" rx="3" fill="#dfe8ec" stroke="#7d97a3" stroke-width="2"/><path d="M46 44h30M46 50h30" stroke="#c0563b" stroke-width="2"/>' },
+    { n:"Ceramic bud vase", m:"Bhaktapur Pottery", p:1100, c:"home", bg:"#f7e9d8", b:"Only 4 left", s:'<path d="M44 26h12v10c10 6 14 16 14 26 0 14-9 22-20 22s-20-8-20-22c0-10 4-20 14-26z" fill="#8aa38b"/><path d="M50 26c0-8 4-12 8-14" stroke="#6b8f5e" stroke-width="2" fill="none"/>' },
+    { n:"Beeswax lip balm trio", m:"Hive & Honey", p:600, c:"gifts", bg:"#fbf0d4", s:'<rect x="26" y="40" width="14" height="36" rx="4" fill="#f2c879"/><rect x="43" y="34" width="14" height="42" rx="4" fill="#e3a34b"/><rect x="60" y="40" width="14" height="36" rx="4" fill="#f2c879"/>' }
+  ];
+  var list = [];
+  var grid = document.getElementById('products');
+  function render(f) {
+    grid.innerHTML = P.map(function (x, i) {
+      if (f !== 'all' && x.c !== f) return '';
+      var added = list.indexOf(i) > -1;
+      return '<article class="product"><div class="img" style="background:' + x.bg + '">' + (x.b ? '<span class="badge">' + x.b + '</span>' : '') +
+        '<svg viewBox="0 0 100 100" aria-hidden="true">' + x.s + '</svg></div><div class="info"><h3>' + x.n + '</h3><span class="maker">by ' + x.m +
+        '</span><div class="row"><span class="price">Rs. ' + x.p.toLocaleString('en-IN') + '</span><button class="add' + (added ? ' done' : '') + '" data-i="' + i + '">' + (added ? 'Added ✓' : 'Add to list') + '</button></div></div></article>';
+    }).join('');
+  }
+  function setFilter(f) {
+    document.querySelectorAll('.filters button').forEach(function (b) { b.classList.toggle('on', b.dataset.f === f); });
+    render(f);
+  }
+  document.querySelectorAll('[data-f]').forEach(function (b) { b.addEventListener('click', function () { setFilter(b.dataset.f); }); });
+  var toast = document.getElementById('toast'), tt;
+  function say(t) { toast.textContent = t; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 2200); }
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.add'); if (!b) return;
+    var i = +b.dataset.i, k = list.indexOf(i);
+    if (k > -1) list.splice(k, 1); else { list.push(i); say(P[i].n + ' added to your list'); }
+    b.classList.toggle('done', k === -1); b.textContent = k === -1 ? 'Added ✓' : 'Add to list';
+    document.getElementById('count').textContent = list.length;
+    document.getElementById('list').innerHTML = list.length
+      ? list.map(function (j) { return '<li>' + P[j].n + ' — Rs. ' + P[j].p.toLocaleString('en-IN') + '</li>'; }).join('') + '<li><b>Total: Rs. ' + list.reduce(function (s, j) { return s + P[j].p; }, 0).toLocaleString('en-IN') + '</b></li>'
+      : '<li style="color:var(--muted)">Nothing added yet.</li>';
+  });
+  document.getElementById('send').addEventListener('click', function (e) {
+    e.preventDefault();
+    say(list.length ? 'Demo: on a live site this opens WhatsApp with your list ready to send.' : 'Add something to your list first.');
+  });
+  document.getElementById('news').addEventListener('submit', function (e) {
+    e.preventDefault(); this.reset();
+    document.getElementById('news-msg').textContent = 'Thanks for signing up! (Demo)';
+  });
+  render('all');
+</script>
+</body>
+</html>

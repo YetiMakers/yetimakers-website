@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greenleaf Family Clinic — Caring doctors for the whole family</title>
+  <meta name="description" content="Greenleaf Family Clinic offers general check-ups, children's health, vaccinations and women's health. Same-day appointments available.">
+  <meta name="theme-color" content="#1d6fa5">
+  <style>
+    :root { --blue:#1d6fa5; --navy:#123a55; --sky:#eaf4fb; --mint:#e6f6f0; --ink:#1b2a33; --muted:#5a6b76; --line:#dde7ee; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); line-height:1.6; font-size:17px; }
+    a { color:var(--blue); }
+    .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+    .demo-bar { background:#111; color:#ddd; font-size:14px; text-align:center; padding:8px 12px; }
+    .demo-bar a { color:#8fd0ff; }
+    .notice { background:#fff4d6; color:#5c4500; font-size:15px; padding:10px 0; text-align:center; }
+    header { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); }
+    header .wrap { display:flex; justify-content:space-between; align-items:center; height:66px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.15rem; color:var(--navy); text-decoration:none; }
+    .brand i { width:32px; height:32px; border-radius:9px; background:var(--blue); display:grid; place-items:center; color:#fff; font-style:normal; font-size:22px; line-height:1; }
+    nav a { margin-left:22px; text-decoration:none; color:var(--ink); font-weight:500; }
+    nav a.cta { background:var(--blue); color:#fff; padding:9px 16px; border-radius:10px; }
+    .hero { background:linear-gradient(180deg, var(--sky), #fff); padding:70px 0 60px; }
+    .hero .wrap { display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center; }
+    .hero h1 { font-size:clamp(2rem,5vw,3.1rem); line-height:1.15; margin:0 0 14px; color:var(--navy); }
+    .hero p { font-size:1.15rem; color:var(--muted); margin:0 0 26px; }
+    .btn { display:inline-block; padding:13px 22px; border-radius:10px; background:var(--blue); color:#fff; text-decoration:none; font-weight:700; border:0; cursor:pointer; font-size:16px; }
+    .btn.alt { background:#fff; color:var(--blue); border:2px solid var(--blue); margin-left:8px; }
+    .facts { list-style:none; padding:0; margin:28px 0 0; display:flex; gap:24px; flex-wrap:wrap; color:var(--muted); font-size:15px; }
+    .facts b { display:block; color:var(--navy); font-size:1.3rem; }
+    .hours-card { background:#fff; border-radius:18px; box-shadow:0 10px 30px rgba(18,58,85,.1); padding:26px; }
+    .hours-card h2 { margin:0 0 10px; font-size:1.2rem; color:var(--navy); }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    td { padding:7px 0; border-bottom:1px solid var(--line); }
+    td:last-child { text-align:right; font-weight:600; }
+    .open { display:inline-block; background:var(--mint); color:#1f7a4d; font-weight:700; font-size:13px; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+    section { padding:70px 0; }
+    section.alt { background:#f7fafc; }
+    h2.t { font-size:clamp(1.6rem,3.2vw,2.2rem); color:var(--navy); margin:0 0 8px; }
+    .sub { color:var(--muted); margin:0 0 34px; max-width:640px; }
+    .grid { display:grid; gap:20px; grid-template-columns:repeat(3,1fr); }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; }
+    .card h3 { margin:12px 0 6px; color:var(--navy); font-size:1.1rem; }
+    .card p { margin:0; color:var(--muted); font-size:15.5px; }
+    .ic { width:44px; height:44px; border-radius:12px; background:var(--sky); display:grid; place-items:center; }
+    .ic svg { width:24px; height:24px; stroke:var(--blue); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .doc { text-align:center; }
+    .avatar { width:96px; height:96px; border-radius:50%; margin:0 auto; display:grid; place-items:center; font-size:2rem; font-weight:800; color:#fff; }
+    .doc small { display:block; color:var(--blue); font-weight:600; margin-top:2px; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; counter-reset:s; }
+    .steps div { padding-left:52px; position:relative; }
+    .steps div::before { counter-increment:s; content:counter(s); position:absolute; left:0; top:0; width:36px; height:36px; border-radius:50%; background:var(--blue); color:#fff; display:grid; place-items:center; font-weight:800; }
+    .steps h3 { margin:4px 0 4px; color:var(--navy); font-size:1.05rem; }
+    .steps p { margin:0; color:var(--muted); font-size:15.5px; }
+    .book { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+    form { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    form label { display:grid; gap:4px; font-weight:600; font-size:15px; }
+    form .full { grid-column:1/-1; }
+    input, select, textarea { font:inherit; font-size:16px; padding:11px 12px; border:1px solid #c8d6e0; border-radius:10px; }
+    input:focus, select:focus, textarea:focus { outline:2px solid var(--blue); }
+    .msg { grid-column:1/-1; color:#1f7a4d; font-weight:600; margin:0; min-height:1.4em; }
+    details { border-bottom:1px solid var(--line); padding:14px 0; }
+    summary { cursor:pointer; font-weight:600; color:var(--navy); }
+    details p { color:var(--muted); margin:8px 0 0; }
+    footer { background:var(--navy); color:#c3d4e0; padding:34px 0; font-size:14px; }
+    footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+    footer a { color:#fff; }
+    .callbar { display:none; }
+    @media (max-width:820px) {
+      .hero .wrap, .book { grid-template-columns:1fr; }
+      .grid { grid-template-columns:1fr 1fr; }
+      .steps { grid-template-columns:1fr; }
+      nav a:not(.cta) { display:none; }
+    }
+    @media (max-width:560px) {
+      .grid, form { grid-template-columns:1fr; }
+      .btn.alt { margin:10px 0 0; }
+      .callbar { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:9; }
+      .callbar a { flex:1; text-align:center; padding:14px; font-weight:700; text-decoration:none; }
+      .callbar a:first-child { background:var(--navy); color:#fff; }
+      .callbar a:last-child { background:var(--blue); color:#fff; }
+      body { padding-bottom:50px; }
+    }
+  </style>
+</head>
+<body>
+<div class="demo-bar">Demo website by <a href="../../">YetiMakers</a>. The clinic, doctors and details are examples. <a href="../../#contact">Want one like this?</a></div>
+<div class="notice"><b>Medical emergency?</b> Call your local emergency number straight away. This clinic does not handle emergencies.</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><i aria-hidden="true">+</i>Greenleaf Family Clinic</a>
+    <nav><a href="#services">Services</a><a href="#team">Our doctors</a><a href="#faq">Patient info</a><a class="cta" href="#book">Book appointment</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Friendly, unhurried care for your whole family.</h1>
+      <p>Check-ups, children's health, vaccinations and ongoing care, all under one roof. Same-day appointments for urgent concerns.</p>
+      <a class="btn" href="#book">Book an appointment</a><a class="btn alt" href="tel:+97714550188">Call 01-4550188</a>
+      <ul class="facts">
+        <li><b>15+ years</b>caring for Kathmandu families</li>
+        <li><b>4 doctors</b>&amp; 3 nurses</li>
+        <li><b>Same day</b>urgent appointments</li>
+      </ul>
+    </div>
+    <div class="hours-card">
+      <span class="open">Open today</span>
+      <h2>Opening hours</h2>
+      <table aria-label="Opening hours">
+        <tr><td>Monday – Friday</td><td>8:00 – 18:30</td></tr>
+        <tr><td>Saturday</td><td>9:00 – 13:00</td></tr>
+        <tr><td>Sunday &amp; holidays</td><td>Closed</td></tr>
+      </table>
+      <p style="font-size:15px;color:var(--muted);margin:14px 0 0">Baneshwor, Kathmandu · Free parking · Step-free access</p>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2 class="t">Our services</h2>
+    <p class="sub">From a quick check-up to managing a long-term condition, our team takes the time to listen.</p>
+    <div class="grid">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg></div><h3>General check-ups</h3><p>Annual health checks, blood pressure, blood tests and advice to help you stay well.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/></svg></div><h3>Children's health</h3><p>Baby checks, growth and development reviews, and caring help when little ones are unwell.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M18 2l4 4M15 5l4 4M3 21l3-3M6 18l-1-1 9-9 3 3-9 9z"/></svg></div><h3>Vaccinations</h3><p>Childhood immunisations, flu jabs and travel vaccines. Walk-in flu clinics every autumn.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></div><h3>Women's health</h3><p>Contraception, cervical screening, pregnancy care and menopause support.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div><h3>Long-term conditions</h3><p>Regular reviews for diabetes, asthma and heart health, with a plan made with you.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg></div><h3>Repeat prescriptions</h3><p>Request online or by phone. Ready to collect within two working days.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="alt">
+  <div class="wrap">
+    <h2 class="t">Meet our doctors</h2>
+    <p class="sub">A small, steady team, so you see a familiar face.</p>
+    <div class="grid">
+      <div class="card doc"><div class="avatar" style="background:#1d6fa5">SM</div><h3>Dr Sara Mitchell</h3><small>Family medicine · Clinic lead</small><p style="margin-top:8px">Special interest in heart health and preventive care.</p></div>
+      <div class="card doc"><div class="avatar" style="background:#2e9b7a">RK</div><h3>Dr Raj Karki</h3><small>Family medicine &amp; children</small><p style="margin-top:8px">Loves helping young families; speaks English, Hindi and Nepali.</p></div>
+      <div class="card doc"><div class="avatar" style="background:#7a5ea8">LO</div><h3>Dr Leah Okafor</h3><small>Women's health</small><p style="margin-top:8px">Pregnancy care, contraception and menopause support.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="t">Your first visit</h2>
+    <p class="sub">New patients are welcome. Registering takes about five minutes.</p>
+    <div class="steps">
+      <div><h3>Request a time</h3><p>Use the form below or call us. We'll confirm by text.</p></div>
+      <div><h3>Bring your details</h3><p>Photo ID, insurance card if you have one, and a list of any medicines.</p></div>
+      <div><h3>See your doctor</h3><p>Arrive 10 minutes early. Appointments are 15 minutes, or 30 for a full check-up.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="book" class="alt">
+  <div class="wrap book">
+    <div>
+      <h2 class="t">Request an appointment</h2>
+      <p class="sub">Tell us a little about what you need and when suits you. Our reception team will call or text to confirm, usually within two hours.</p>
+      <p><b>Need to be seen today?</b> Call us at <a href="tel:+97714550188">01-4550188</a> from 8:00. We keep slots free each morning for urgent concerns.</p>
+    </div>
+    <form id="appt" class="card">
+      <label>Full name<input name="name" required autocomplete="name"></label>
+      <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Preferred date<input name="date" type="date" required></label>
+      <label>Time of day<select name="when"><option>Morning</option><option>Afternoon</option><option>Evening (Mon–Fri)</option></select></label>
+      <label class="full">Reason for visit<select name="reason"><option>General check-up</option><option>Feeling unwell</option><option>Child's appointment</option><option>Vaccination</option><option>Women's health</option><option>Other</option></select></label>
+      <label class="full">New patient?<select name="new"><option>No, I'm already registered</option><option>Yes, I'd like to register</option></select></label>
+      <button class="btn full" type="submit">Send request</button>
+      <p class="msg" id="appt-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="t">Patient information</h2>
+    <details><summary>Do you accept walk-ins?</summary><p>We keep urgent same-day slots each morning. Please call first so we can make sure a doctor is free.</p></details>
+    <details><summary>How do I get my test results?</summary><p>We'll text you when results are in. If anything needs follow-up, your doctor will call you.</p></details>
+    <details><summary>Can I bring my child to my appointment?</summary><p>Of course. If you'd like your child seen too, please book a separate appointment so we have enough time.</p></details>
+    <details><summary>What if I need to cancel?</summary><p>Please let us know at least 4 hours before so we can offer the time to another patient.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Greenleaf Family Clinic · Baneshwor, Kathmandu · <a href="tel:+97714550188">01-4550188</a></span>
+    <span>Website by <a href="../../">YetiMakers</a></span>
+  </div>
+</footer>
+
+<div class="callbar"><a href="tel:+97714550188">Call clinic</a><a href="#book">Book</a></div>
+
+<script>
+  document.getElementById('appt').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('appt-msg').textContent = 'Thank you! (Demo) In a live site, reception would receive this and contact you to confirm.';
+    this.reset();
+  });
+</script>
+</body>
+</html>
