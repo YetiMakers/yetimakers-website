@@ -1,0 +1,18 @@
+/* Tailwind is here for components from 21st.dev. Its reset is left out: site.css sets the base styles. */
+@layer theme, site, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./site.css" layer(site);
+@source "./**/*.jsx";
+@source "../components/**/*.{jsx,tsx}";
+
+@theme inline {
+  --color-foreground: var(--text); --color-primary: var(--teal); --color-primary-foreground: #fff;
+  --color-muted: var(--tint); --color-muted-foreground: var(--stone); --color-ring: var(--teal);
+  --color-ink: var(--night); --color-teal: var(--teal);
+  --animate-marquee: marquee var(--duration) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+}
+@theme { --color-background: var(--paper); --color-border: var(--line); }
+@keyframes marquee { to { transform: translateX(calc(-100% - var(--gap))); } }
+@keyframes marquee-vertical { to { transform: translateY(calc(-100% - var(--gap))); } }
